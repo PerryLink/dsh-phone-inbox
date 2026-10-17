@@ -2,6 +2,10 @@
 
 The session's inbound phone (WeChat bridge) attachment inbox: list the attachments **this conversation** actually received, and adopt one into the workspace on demand.
 
+![Terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-hero.png)
+
+![Animated terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-demo.gif)
+
 ## The problem this closes
 
 `dsh-wechat` saves inbound phone media to `~/.dsh-wechat/tempfile/` — outside the session workspace — and writes the absolute path into a plain text block. Two consequences follow, and neither is visible to the user:

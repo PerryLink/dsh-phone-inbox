@@ -2,6 +2,10 @@
 
 इस सत्र का फ़ोन (WeChat ब्रिज) इनबाउंड अटैचमेंट इनबॉक्स: **इस बातचीत** को वास्तव में मिले अटैचमेंट की सूची दें, और माँगे जाने पर एक को कार्यक्षेत्र में ले आएँ।
 
+![Terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-hero.png)
+
+![Animated terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-demo.gif)
+
 ## The problem this closes
 
 `dsh-wechat` फ़ोन से आए मीडिया को `~/.dsh-wechat/tempfile/` में रखता है — सत्र के कार्यक्षेत्र के **बाहर** — और निरपेक्ष पथ को एक सादे टेक्स्ट ब्लॉक में लिख देता है। इससे दो परिणाम निकलते हैं, और दोनों उपयोगकर्ता को दिखते नहीं:

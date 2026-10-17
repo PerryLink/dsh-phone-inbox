@@ -52,7 +52,7 @@ The plugin has **no runtime dependencies** (`dependencies` is empty). Its only p
 | Node.js | `^22.19.0 \|\| >=24.0.0` |
 | DSH | `>=0.2.1-alpha.1` |
 
-The host peer range is the ecosystem's canonical six-clause OR range (see `dsh-plugin-kit/data/peer-range.json`). The host evaluates `peerDependencies` at preflight and **silently disables** a plugin row whose range does not admit the running version, so a wrong range looks like "the plugin mounted and does nothing". `engines.dsh` is declarative only — the host does not read it.
+The host peer range is the ecosystem's canonical six-clause OR range (see `dsh-plugin-kit/data/peer-range.json`). The host evaluates `peerDependencies` at preflight and **silently disables** a plugin row whose range does not admit the running version, so a wrong range looks like "the plugin mounted and does nothing". The host also adjudicates `engines.dsh` independently; a mismatch there can disable the row even when the peer range admits the version.
 
 ## Configuration
 

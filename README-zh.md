@@ -6,6 +6,15 @@
 
 ![Animated terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-demo.gif)
 
+## Install & uninstall
+
+```sh
+dsh plugin --profile <name> add dsh-phone-inbox
+dsh plugin --profile <name> remove dsh-phone-inbox
+```
+
+本插件**没有任何运行时依赖**（`dependencies` 为空）。它唯一的 peer 是编译所依赖的宿主包，见 `package.json` 的 `peerDependencies`。
+
 ## The problem this closes
 
 `dsh-wechat` 把手机发来的媒体存到 `~/.dsh-wechat/tempfile/` —— 在会话工作区**之外** —— 并把绝对路径写进一个纯文本块。由此产生两个后果，而用户都看不见：
@@ -39,15 +48,6 @@ inbox_adopt { "path": "<inbox_list 给出的路径>" }
 ```
 
 `inbox_adopt` 会返回 `relativePath`（例如 `phone-inbox/材料.csv`）。把它交给强制工作区的工具（例如 `data_profile`）；原始宿主路径只交给那些接受任意绝对路径的消费方。
-
-## Install & uninstall
-
-```sh
-dsh plugin --profile <name> add dsh-phone-inbox
-dsh plugin --profile <name> remove dsh-phone-inbox
-```
-
-本插件**没有任何运行时依赖**（`dependencies` 为空）。它唯一的 peer 是编译所依赖的宿主包，见 `package.json` 的 `peerDependencies`。
 
 ## Compatibility
 

@@ -6,6 +6,15 @@ A caixa de entrada de anexos do telefone (ponte do WeChat) desta sessão: liste 
 
 ![Animated terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-demo.gif)
 
+## Install & uninstall
+
+```sh
+dsh plugin --profile <name> add dsh-phone-inbox
+dsh plugin --profile <name> remove dsh-phone-inbox
+```
+
+O plugin **não tem dependências de runtime** (`dependencies` está vazio). Seus únicos pares são os pacotes hospedeiros contra os quais é compilado; veja o bloco `peerDependencies` em `package.json`.
+
 ## The problem this closes
 
 O `dsh-wechat` grava as mídias recebidas do telefone em `~/.dsh-wechat/tempfile/` — fora do espaço de trabalho da sessão — e escreve o caminho absoluto num bloco de texto simples. Duas consequências decorrem disso, e nenhuma é visível ao usuário:
@@ -39,15 +48,6 @@ inbox_adopt { "path": "<the path from inbox_list>" }
 ```
 
 `inbox_adopt` devolve `relativePath` (por exemplo `phone-inbox/材料.csv`). Passe **esse** caminho a uma ferramenta confinada ao espaço de trabalho, como `data_profile`; passe o caminho hospedeiro original apenas a consumidores que aceitam qualquer caminho absoluto.
-
-## Install & uninstall
-
-```sh
-dsh plugin --profile <name> add dsh-phone-inbox
-dsh plugin --profile <name> remove dsh-phone-inbox
-```
-
-O plugin **não tem dependências de runtime** (`dependencies` está vazio). Seus únicos pares são os pacotes hospedeiros contra os quais é compilado; veja o bloco `peerDependencies` em `package.json`.
 
 ## Compatibility
 

@@ -6,6 +6,15 @@ The session's inbound phone (WeChat bridge) attachment inbox: list the attachmen
 
 ![Animated terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-demo.gif)
 
+## Install & uninstall
+
+```sh
+dsh plugin --profile <name> add dsh-phone-inbox
+dsh plugin --profile <name> remove dsh-phone-inbox
+```
+
+The plugin has **no runtime dependencies** (`dependencies` is empty). Its only peers are the host packages it is built against; see the `peerDependencies` block in `package.json`.
+
 ## The problem this closes
 
 `dsh-wechat` saves inbound phone media to `~/.dsh-wechat/tempfile/` — outside the session workspace — and writes the absolute path into a plain text block. Two consequences follow, and neither is visible to the user:
@@ -39,15 +48,6 @@ inbox_adopt { "path": "<the path from inbox_list>" }
 ```
 
 `inbox_adopt` returns `relativePath` (for example `phone-inbox/材料.csv`). Pass **that** to a workspace-confined tool such as `data_profile`; pass the original host path only to consumers that accept any absolute path.
-
-## Install & uninstall
-
-```sh
-dsh plugin --profile <name> add dsh-phone-inbox
-dsh plugin --profile <name> remove dsh-phone-inbox
-```
-
-The plugin has **no runtime dependencies** (`dependencies` is empty). Its only peers are the host packages it is built against; see the `peerDependencies` block in `package.json`.
 
 ## Compatibility
 

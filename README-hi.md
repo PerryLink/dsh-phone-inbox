@@ -6,6 +6,15 @@
 
 ![Animated terminal demo of dsh-phone-inbox](docs/assets/dsh-phone-inbox-demo.gif)
 
+## Install & uninstall
+
+```sh
+dsh plugin --profile <name> add dsh-phone-inbox
+dsh plugin --profile <name> remove dsh-phone-inbox
+```
+
+इस प्लगइन की **कोई रनटाइम निर्भरता नहीं है** (`dependencies` खाली है)। इसके एकमात्र पीयर वे होस्ट पैकेज हैं जिनके विरुद्ध यह बनता है; `package.json` का `peerDependencies` ब्लॉक देखें।
+
 ## The problem this closes
 
 `dsh-wechat` फ़ोन से आए मीडिया को `~/.dsh-wechat/tempfile/` में रखता है — सत्र के कार्यक्षेत्र के **बाहर** — और निरपेक्ष पथ को एक सादे टेक्स्ट ब्लॉक में लिख देता है। इससे दो परिणाम निकलते हैं, और दोनों उपयोगकर्ता को दिखते नहीं:
@@ -39,15 +48,6 @@ inbox_adopt { "path": "<the path from inbox_list>" }
 ```
 
 `inbox_adopt` `relativePath` लौटाता है (जैसे `phone-inbox/材料.csv`)। **वही** `data_profile` जैसे कार्यक्षेत्र-सीमित उपकरण को दें; मूल होस्ट पथ केवल उन उपभोक्ताओं को दें जो कोई भी निरपेक्ष पथ स्वीकार करते हैं।
-
-## Install & uninstall
-
-```sh
-dsh plugin --profile <name> add dsh-phone-inbox
-dsh plugin --profile <name> remove dsh-phone-inbox
-```
-
-इस प्लगइन की **कोई रनटाइम निर्भरता नहीं है** (`dependencies` खाली है)। इसके एकमात्र पीयर वे होस्ट पैकेज हैं जिनके विरुद्ध यह बनता है; `package.json` का `peerDependencies` ब्लॉक देखें।
 
 ## Compatibility
 

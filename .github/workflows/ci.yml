@@ -26,23 +26,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run typecheck
-      - run: pnpm test
-      - run: pnpm run build
-      # The family-standard gates. check:readmes also holds the English README
-      # to the Chinese main one's section count, install command and
-      # configuration keys; verify:artifacts additionally asserts the built
-      # entry has no default export (a stray one makes the Loader discard
-      # name/inject/Config/apply).
-      - run: pnpm run verify:self-contained
-      - run: pnpm run verify:artifacts
-      - run: pnpm run check:readmes
-      - run: pnpm run check:lockfile
-      # The acceptance chain: probe -> list -> adopt -> workspace-confined read,
-      # plus the negative cases (capability drift, containment, name
-      # neutralization). It builds its own fixture under $TMPDIR, so it needs no
-      # WeChat account and no host state.
-      - run: pnpm run acceptance
+      - name: Check
+        run: pnpm run check
       # The packed tarball carries the bundle, the patch and the published README.
       - name: The packed tarball carries the bundle, the patch and the published README
         shell: bash

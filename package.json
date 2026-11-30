@@ -27,7 +27,7 @@
     "SECURITY.md"
   ],
   "scripts": {
-    "check": "pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
+    "check": "pnpm run typecheck && pnpm test && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile && pnpm run build && pnpm run verify:artifacts && pnpm run acceptance",
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

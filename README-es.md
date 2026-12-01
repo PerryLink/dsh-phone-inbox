@@ -4,7 +4,7 @@
 
 La bandeja de entrada de adjuntos del teléfono (puente de WeChat) de esta sesión: enumera los adjuntos que **esta conversación** recibió realmente y adopta uno en el espacio de trabajo cuando se pida.
 
-![Diagrama de flujo de dsh-phone-inbox: instalar → abrir panel → actuar.](docs/assets/dsh-phone-inbox-flow.svg)
+![Diagrama de flujo de dsh-phone-inbox: instalar → abrir panel → actuar.](https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow.svg)
 
 *Resumen del flujo: instalar → abrir panel → actuar. Los ejemplos siguientes usan la superficie de comandos real.*
 

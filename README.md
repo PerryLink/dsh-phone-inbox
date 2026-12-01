@@ -4,7 +4,7 @@
 
 The session's inbound phone (WeChat bridge) attachment inbox: list the attachments **this conversation** actually received, and adopt one into the workspace on demand.
 
-![Workflow diagram for dsh-phone-inbox: install → open panel → act.](docs/assets/dsh-phone-inbox-flow.svg)
+![Workflow diagram for dsh-phone-inbox: install → open panel → act.](https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow.svg)
 
 *Workflow overview: install → open panel → act. The examples below use the real command surface.*
 

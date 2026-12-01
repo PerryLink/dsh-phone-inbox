@@ -4,7 +4,7 @@
 
 A caixa de entrada de anexos do telefone (ponte do WeChat) desta sessão: liste os anexos que **esta conversa** realmente recebeu e adote um no espaço de trabalho quando pedido.
 
-![Diagrama de fluxo de dsh-phone-inbox: instalar → abrir painel → agir.](docs/assets/dsh-phone-inbox-flow.svg)
+![Diagrama de fluxo de dsh-phone-inbox: instalar → abrir painel → agir.](https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow.svg)
 
 *Visão geral do fluxo: instalar → abrir painel → agir. Os exemplos abaixo usam a superfície real de comandos.*
 

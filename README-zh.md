@@ -4,7 +4,7 @@
 
 本会话的「手机（微信桥）入站附件」收件箱：列出**这次对话**真正收到的附件，并按需把某一条取进工作区。
 
-![dsh-phone-inbox 工作流图：安装 → 打开面板 → 操作。](docs/assets/dsh-phone-inbox-flow.svg)
+![dsh-phone-inbox 工作流图：安装 → 打开面板 → 操作。](https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow.svg)
 
 *工作流概览：安装 → 打开面板 → 操作。下面的示例使用实际命令面。*
 

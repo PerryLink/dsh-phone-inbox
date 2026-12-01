@@ -48,10 +48,10 @@ jobs:
             package/locale/zh.json \
             package/icon.svg \
             package/README.md \
-            package/README-zh.md \
-            package/README-es.md \
-            package/README-pt.md \
-            package/README-hi.md \
+            package/README.zh.md \
+            package/README.es.md \
+            package/README.pt.md \
+            package/README.hi.md \
             package/CHANGELOG.md \
             package/SECURITY.md ; do
             grep -qx "$need" out/list.txt || { echo "missing: $need"; exit 1; }

@@ -85,8 +85,8 @@ owns that).
 
 ## Docs
 
-Five-language READMEs (`README.md`, `README-zh.md`, `README-es.md`,
-`README-pt.md`, `README-hi.md`). The English file is the source of truth and the
+Five-language READMEs (`README.md`, `README.zh.md`, `README.es.md`,
+`README.pt.md`, `README.hi.md`). The English file is the source of truth and the
 `## ` headings stay in English; `check:readmes` holds the other four to the same
 section count, the same install command and the same configuration keys.
 

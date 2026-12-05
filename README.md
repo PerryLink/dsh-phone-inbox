@@ -1,5 +1,7 @@
 # dsh-phone-inbox
 
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+
 [English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 The session's inbound phone (WeChat bridge) attachment inbox: list the attachments **this conversation** actually received, and adopt one into the workspace on demand.
@@ -7,7 +9,6 @@ The session's inbound phone (WeChat bridge) attachment inbox: list the attachmen
 ![Workflow diagram for dsh-phone-inbox: install → open panel → act.](https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow.svg)
 
 *Workflow overview: install → open panel → act. The examples below use the real command surface.*
-
 
 ## Install & uninstall
 

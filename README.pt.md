@@ -1,5 +1,7 @@
 # dsh-phone-inbox
 
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+
 [English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 A caixa de entrada de anexos do telefone (ponte do WeChat) desta sessão: liste os anexos que **esta conversa** realmente recebeu e adote um no espaço de trabalho quando pedido.
@@ -7,7 +9,6 @@ A caixa de entrada de anexos do telefone (ponte do WeChat) desta sessão: liste 
 ![Diagrama de fluxo de dsh-phone-inbox: instalar → abrir painel → agir.](https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow.svg)
 
 *Visão geral do fluxo: instalar → abrir painel → agir. Os exemplos abaixo usam a superfície real de comandos.*
-
 
 ## Install & uninstall
 

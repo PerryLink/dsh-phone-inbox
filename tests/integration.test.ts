@@ -29,7 +29,9 @@ import { mkdir, mkdtemp, readFile, rm, stat, utimes, writeFile } from 'node:fs/p
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { SessionId, type Session } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { SessionId, buildSessionHeader, checkSessionLog, type Session } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { resolveConfig } from '../src/config.ts'
 import { contains } from '../src/paths.ts'
@@ -112,12 +114,19 @@ async function newCase(id: string, overrides: Record<string, unknown> = {}, serv
   contexts.push(base)
   const ctx = base.isolate('phoneInbox')
   const sessionCtx = base.isolate('sessions')
+  await sessionCtx.plugin(SessionStore)
   const config = resolveConfig({ ...overrides, inboxDir: inbox })
   const impl = config.provider === 'tempdir'
     ? new TempdirPhoneInboxService(ctx, config)
     : new SessionPhoneInboxService(ctx, config)
   const service = new LocalPhoneInboxService(ctx, impl)
-  const session = new SessionStore(sessionCtx).create(SessionId(id), { meta: { cwd: fixture.workspace } })
+  const sid = SessionId(id)
+  const data = new ArraySessionData(checkSessionLog(sid, buildSessionHeader(sid, { cwd: fixture.workspace }), undefined, undefined, 'snapshot'))
+  const session = sessionCtx.sessions.prepare(data, { mode: 'create' })
+  sessionCtx.effect(function* () {
+    yield sessionCtx.sessions.enter(session)
+    sessionCtx.sessions.announce(session)
+  }, 'test: createSession')
   return { service, ctx, sessionCtx, inbox, session }
 }
 

@@ -39,7 +39,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { SessionId, buildSessionHeader, checkSessionLog } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
 
 // The built entry is the artifact under test; a missing build is a failure, not
 // a silent skip.
@@ -87,10 +89,17 @@ try {
   const base = new Context()
   const ctx = base.isolate('phoneInbox')
   const sessionCtx = base.isolate('sessions')
+  await sessionCtx.plugin(SessionStore)
   const config = resolveConfig({ inboxDir: inbox })
   const provider = new SessionPhoneInboxService(ctx, config)
   const service = new LocalPhoneInboxService(ctx, provider)
-  const session = new SessionStore(sessionCtx).create(SessionId('acceptance-phone-inbox'), { meta: { cwd: workspace } })
+  const sessionId = SessionId('acceptance-phone-inbox')
+  const data = new ArraySessionData(checkSessionLog(sessionId, buildSessionHeader(sessionId, { cwd: workspace }), undefined, undefined, 'snapshot'))
+  const session = sessionCtx.sessions.prepare(data, { mode: 'create' })
+  sessionCtx.effect(function* () {
+    yield sessionCtx.sessions.enter(session)
+    sessionCtx.sessions.announce(session)
+  }, 'acceptance: createSession')
   // The bridge's delivery: a user message with the path in a text block.
   session.append('user/message', {
     id: 'acceptance-message',

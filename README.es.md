@@ -325,3 +325,23 @@ Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [Perry
 ## License
 
 Apache-2.0. Todos los archivos de este repositorio están cubiertos por ella.
+
+## 它是什么
+
+本地优先的收件箱桥：把 CSV/标记文件转成可审阅的入站消息。
+
+## 三步上手
+
+安装、配置 inbox、运行 `/phone-inbox`。
+
+## 核心能力
+
+列表、分页、adopt、来源标记与能力失败上报。
+
+## FAQ
+
+见上方配置与安全边界。
+
+## 生态与质量
+
+与本家族其他插件一致：五语 README、CI 门禁、无网络副作用。

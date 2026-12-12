@@ -30,6 +30,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import SessionStore from '@deepseek-ai/dsh-session-store'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import { SessionId, buildSessionHeader, checkSessionLog, type Session } from '@deepseek-ai/dsh-session'
 import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -114,6 +115,9 @@ async function newCase(id: string, overrides: Record<string, unknown> = {}, serv
   contexts.push(base)
   const ctx = base.isolate('phoneInbox')
   const sessionCtx = base.isolate('sessions')
+  // 0.3.0: array data binds the `sessionData` service that creates it, so the
+  // isolated session context mounts the provider before the store.
+  await sessionCtx.plugin(PersistedSessionDataService)
   await sessionCtx.plugin(SessionStore)
   const config = resolveConfig({ ...overrides, inboxDir: inbox })
   const impl = config.provider === 'tempdir'
@@ -121,7 +125,10 @@ async function newCase(id: string, overrides: Record<string, unknown> = {}, serv
     : new SessionPhoneInboxService(ctx, config)
   const service = new LocalPhoneInboxService(ctx, impl)
   const sid = SessionId(id)
-  const data = new ArraySessionData(checkSessionLog(sid, buildSessionHeader(sid, { cwd: fixture.workspace }), undefined, undefined, 'snapshot'))
+  const data = new ArraySessionData(
+    checkSessionLog(sid, buildSessionHeader(sid, { cwd: fixture.workspace }), undefined, undefined, 'snapshot'),
+    sessionCtx.sessionData,
+  )
   const session = sessionCtx.sessions.prepare(data, { mode: 'create' })
   sessionCtx.effect(function* () {
     yield sessionCtx.sessions.enter(session)

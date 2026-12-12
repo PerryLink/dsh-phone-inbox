@@ -11,7 +11,7 @@
 
 The session's inbound attachment inbox for DeepSeek Harness: list the phone (WeChat bridge) attachments this conversation actually received, adopt one into the workspace on demand, and restore the file name the bridge mangled.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -304,7 +304,7 @@ No: `dsh-wechat` is an optional source, not a package dependency. The plugin dep
 
 | Dimension | Status |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh` declares the ecosystem's six-clause OR range: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.8-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; this README uses `>=0.2.2-rc.4` as the runtime floor. The host evaluates `peerDependencies` at preflight and silently disables a plugin row whose range does not admit the running version. |
+| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh` declares the ecosystem's six-clause OR range: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.10-0 <0.2.0 \|\| >=0.1.8-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; this README uses `>=0.2.2-rc.4` as the runtime floor. The host evaluates `peerDependencies` at preflight and silently disables a plugin row whose range does not admit the running version. |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platform | Anywhere DSH runs (pure host, zero runtime dependencies; no browser half, no UI) |
 | Model | Text models are fully supported; attachments are handled as paths and text markers, with no vision requirement |

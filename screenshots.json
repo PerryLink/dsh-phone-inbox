@@ -3,12 +3,14 @@
     "path": "docs/assets/dsh-phone-inbox-hero.png",
     "kind": "hero",
     "alt": "dsh-phone-inbox terminal output",
-    "caption": "Real inbox_list/adopt output; 94 tests passing."
+    "caption": "Illustrative mockup: rendered from inbox_list/adopt output; 94 tests passing.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-phone-inbox-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-phone-inbox terminal session",
-    "caption": "The same run, assembled line by line."
+    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "illustrative": true
   }
 ]

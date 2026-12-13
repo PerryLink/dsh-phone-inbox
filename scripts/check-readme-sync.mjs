@@ -2,15 +2,15 @@
 // Every checked README must carry the same number of `## ` sections as the
 // Chinese source, state the install command, and contain every
 // configuration-table key. Section headings may be translated; key names are
-// code tokens and stay identical across languages. The legacy dashed files no
-// longer exist, so the checklist is README.md + README-en.md; the dotted
-// translations are covered by the repo-level README self-check.
+// code tokens and stay identical across languages. The checklist is all six
+// READMEs: README.md (source) plus the English, Chinese, Spanish, Portuguese
+// and Hindi editions.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README-zh.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
+const FILES = ['README.md', 'README-en.md', 'README-zh.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-phone-inbox'
 
 const failures = []

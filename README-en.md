@@ -1,7 +1,7 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phone-inbox-hero-en-dark.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-dark.webp">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-light.webp" width="100%" alt="dsh-phone-inbox hero: the plugin name and value lines on the left; on the right one attachment — saved outside the workspace by the bridge as __.csv, with the sender's name still in the marker — becomes an addressable path under phone-inbox/ after inbox_adopt's four checks.">
 </picture>
 
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-phone-inbox
 `dsh-wechat` saves inbound phone media under `~/.dsh-wechat/tempfile/` — outside the session workspace — and writes the absolute path into a plain-text message. `dsh-phone-inbox` recovers the list of attachments this conversation actually received (`inbox_list`), copies one into the workspace on demand (`inbox_adopt`), and restores the file name the bridge mangled along the way. It closes two gaps the user never sees: workspace-confined tools such as `dsh-data-quality` reject any path that escapes the session workspace (`path-escape`), and the bridge replaces every non-ASCII character in the file name with `_`, so a Chinese name lands on disk as `__.csv`. It adds no new channel and does not change the bridge: by default it reads only this session's own messages and never scans the shared directory. The source is decoupled from the provider: the default adapter reads `dsh-wechat`'s temp directory, a custom provider can supply another source, and `dsh-wechat` is optional, not a package dependency.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phone-inbox-flow-v5-dark.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow-v5-light.svg" width="100%" alt="dsh-phone-inbox structure: the read-only inbox_list confluence on top — bridge text markers, structured attachment blocks and the off-by-default tempdir scan feed matching, merging, stat and ordering, then branch into items[], emptyReason and { ok: false, reason }; below, inbox_adopt's four-gate ladder, where one copy crosses the workspace boundary through ctx.fs.writeText or node:fs into the workspace relativePath.">
 </picture>
 

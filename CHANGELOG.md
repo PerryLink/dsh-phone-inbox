@@ -18,6 +18,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: repaired the six-language README structure. A branch merge had left README-en.md on the 14-section template while README.md and the four translations carried stray appendix sections (20 `## ` headings, including Chinese stubs appended to the Spanish, Portuguese and Hindi files and hybrid bodies). The five affected READMEs were reconstructed from the last coherent pre-merge state, re-stamped against DeepSeek Harness 0.3.0-rc.1 (2026-12-12), given hyphenated language links and absolute image URLs; README-zh.md is the hyphenated Chinese copy. All six now share 14 sections.
+- The README sync gate now checks all six READMEs, including README-en.md as its comment always claimed (the file list had silently omitted it). Docs only, no package bump.
+
 ## [0.1.14] - 2026-12-13
 
 ### Changed

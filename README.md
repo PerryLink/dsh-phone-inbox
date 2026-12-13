@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-zh-light.webp" width="100%" alt="dsh-phone-inbox 配图：左列是插件名与价值句；右侧是一份附件——桥落在工作区之外、磁盘名被压成 __.csv，标记里仍带着原名，经 inbox_adopt 的四道检查后成为工作区里可寻址的 phone-inbox/材料.csv。">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png" width="100%" alt="dsh-phone-inbox 真实工具结果卡片：DeepSeek Harness Web UI 中 inbox_adopt 工具调用展开后的输入参数与工具真实返回的领养结果（把桥接文案里的 1797170022884-a4bc88de-____.csv 领养为 workspace/phone-inbox/季度报表.csv，恢复原始中文名，记录 bytes / sha256 / written via: node-fs；同一轮 inbox_list 先列出 2 份附件）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>inbox_adopt</code> 工具结果的真实渲染——输入是收件箱里附件的真实 host 路径，输出是工具真实返回的领养结果（恢复中文名 phone-inbox/季度报表.csv、bytes 111、sha256、written via: node-fs，并给出工作区相对路径）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-phone-inbox
+
+当前版本 `0.1.15`。
 
 **把手机发来的附件变成工作区里的可寻址文件——不新开通道，也不复制多余的东西。**
 
@@ -339,6 +340,8 @@ pnpm run acceptance          # 端到端：探测 -> 列表 -> 取用 -> dsh-dat
 | `tests/` | vitest，按用例建独立的 inbox 目录 |
 | `docs/assets/` | 本 README 的 hero 横幅与深浅双版结构图 |
 | `scripts/gen-readme-assets.py` | 程序化生成 `docs/assets/dsh-phone-inbox-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-phone-inbox-flow-v5-{light,dark}.svg` |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png`：工具在仓内真实输入（自带 test fixtures / 文档）上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)，本批 spec / fixture / facts / 断言归档在 `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/`）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow 字体探测），可重复执行：`python scripts/gen-readme-assets.py`。
 

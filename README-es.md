@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-light.webp" width="100%" alt="dsh-phone-inbox: el nombre y las frases de valor a la izquierda; a la derecha, un adjunto —guardado fuera del espacio de trabajo como __.csv, con el nombre del remitente aún en el marcador— se convierte en una ruta direccionable dentro de phone-inbox/ tras las cuatro comprobaciones de inbox_adopt.">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-phone-inbox: la llamada inbox_adopt expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el resultado de adopción (el leaf 1797170022884-a4bc88de-____.csv se adopta como workspace/phone-inbox/季度报表.csv con el nombre chino restaurado, con bytes / sha256 / written via: node-fs; el inbox_list del mismo turno lista 2 adjuntos)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>inbox_adopt</code> — la ruta host real de un adjunto del buzón como entrada y el resultado de adopción real (nombre chino restaurado phone-inbox/季度报表.csv, bytes 111, sha256, written via: node-fs, y la ruta relativa del espacio de trabajo). La sesión es un fixture construido a partir de las salidas reales, no un mockup.</sub>
 
 # dsh-phone-inbox
+
+Versión actual `0.1.15`.
 
 **Convierte un adjunto del teléfono en un archivo direccionable del espacio de trabajo: sin abrir un canal nuevo y sin copiar de más.**
 
@@ -339,6 +340,8 @@ pnpm run acceptance          # de extremo a extremo: sonda -> lista -> adopción
 | `tests/` | vitest, con un directorio de bandeja por prueba |
 | `docs/assets/` | El banner hero y los diagramas de estructura claro/oscuro que usa este README |
 | `scripts/gen-readme-assets.py` | Genera programáticamente `docs/assets/dsh-phone-inbox-hero-{zh,en}-{light,dark}.webp` y `docs/assets/dsh-phone-inbox-flow-v5-{light,dark}.svg` |
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la entrada real del repositorio (fixtures de test / documentos incluidos) se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); los spec / fixtures / facts / aserciones de este lote están archivados en `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/`). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Los diagramas los genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + sonda de fuente Pillow) y se pueden volver a ejecutar: `python scripts/gen-readme-assets.py`.
 

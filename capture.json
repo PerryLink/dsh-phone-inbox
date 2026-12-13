@@ -16,5 +16,44 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright; batch-U evidence is archived under 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:55:46.166Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-phone-inbox-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/toolview-phone-inbox-20261213/session.v4.jsonl",
+      "tool": "inbox_adopt",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/spec-dsh-phone-inbox.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-u/scripts/capture-real.mjs <token-url-file> toolview-phone-inbox-20261213 inbox_adopt docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"inbox_adopt\"]",
+        "card_state_ok": "[data-tool=\"inbox_adopt\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"inbox_adopt\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 2 real tool calls (inbox_list → inbox_adopt); the capture expands the single [data-tool=\"inbox_adopt\"] card",
+        "card data-state == \"ok\"",
+        "card innerText contains \"inbox_adopt\" and the real path argument of the inbox attachment",
+        "output section is the tool's real render() text: \"Adopted 1797170022884-a4bc88de-____.csv into the workspace.\" with workspace-relative path \"phone-inbox/季度报表.csv\", bytes 111 and the sha256",
+        "the same fixture session carries the real inbox_list output (2 attachments, CJK name recovery)",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "81e212f0bdf80e1b65a0645d7a59d7cf27a225e3954a8a4e6823cde1ca31d835",
+      "image_bytes": 124661,
+      "alt": "dsh-phone-inbox real tool-result card: the inbox_adopt call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real adopt result (the bridge leaf 1797170022884-a4bc88de-____.csv is adopted as workspace/phone-inbox/季度报表.csv with the sender's Chinese name restored, reporting bytes / sha256 / written via: node-fs; the same turn's inbox_list first lists 2 attachments)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the inbox_adopt tool result from a fixture session built with the plugin's real outputs — the bridge-mangled leaf 1797170022884-a4bc88de-____.csv is adopted into the workspace as phone-inbox/季度报表.csv with the sender's Chinese name restored (bytes 111, sha256, written via node-fs), after inbox_list listed the two inbound attachments. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png"
 }

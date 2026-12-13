@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-light.webp" width="100%" alt="dsh-phone-inbox: बाईं ओर प्लगइन का नाम और मूल्य-पंक्तियाँ; दाईं ओर एक अटैचमेंट — ब्रिज द्वारा कार्यक्षेत्र के बाहर __.csv के रूप में सहेजा गया, प्रेषक का नाम अब भी मार्कर में — inbox_adopt की चार जाँचों के बाद phone-inbox/ के अंतर्गत पता-योग्य पथ बन जाता है।">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png" width="100%" alt="dsh-phone-inbox का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में inbox_adopt कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और अडॉप्ट परिणाम (bridge leaf 1797170022884-a4bc88de-____.csv को workspace/phone-inbox/季度报表.csv के रूप में अपनाया गया, चीनी नाम बहाल, bytes / sha256 / written via: node-fs; उसी टर्न का inbox_list 2 अटैचमेंट सूचीबद्ध करता है)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>inbox_adopt</code> टूल-परिणाम का Web UI रेंडर — इनपुट में इनबॉक्स अटैचमेंट का वास्तविक host पाथ और आउटपुट में वास्तविक अडॉप्ट परिणाम (बहाल चीनी नाम phone-inbox/季度报表.csv, bytes 111, sha256, written via: node-fs, और workspace-relative पाथ)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-phone-inbox
+
+वर्तमान संस्करण `0.1.15`।
 
 **फ़ोन से आए अटैचमेंट को कार्यक्षेत्र की पता-योग्य फ़ाइल बनाएँ — नया चैनल नहीं, फ़ालतू प्रतिलिपि नहीं।**
 
@@ -339,6 +340,8 @@ pnpm run acceptance          # शुरू से अंत तक: प्र�
 | `tests/` | vitest, प्रति-परीक्षण inbox डिरेक्टरी के साथ |
 | `docs/assets/` | इस README का हीरो बैनर और प्रकाश/गहरे संरचना आरेख |
 | `scripts/gen-readme-assets.py` | `docs/assets/dsh-phone-inbox-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-phone-inbox-flow-v5-{light,dark}.svg` प्रोग्रामेटिक रूप से बनाता है |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png`: रिपॉज़िटरी के वास्तविक इनपुट (शामिल टेस्ट fixtures / दस्तावेज़) पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); इस बैच के spec / fixture / facts / एसेर्शन `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/` में संग्रहीत हैं)। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python + Pillow फ़ॉन्ट प्रोब) और दोबारा चलाए जा सकते हैं: `python scripts/gen-readme-assets.py`।
 

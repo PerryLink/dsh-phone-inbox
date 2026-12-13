@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-light.webp" width="100%" alt="dsh-phone-inbox: o nome e as frases de valor à esquerda; à direita, um anexo — gravado fora do espaço de trabalho como __.csv, com o nome do remetente ainda no marcador — torna-se um caminho endereçável em phone-inbox/ depois das quatro verificações do inbox_adopt.">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-phone-inbox: a chamada inbox_adopt expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resultado de adoção (o leaf 1797170022884-a4bc88de-____.csv é adotado como workspace/phone-inbox/季度报表.csv com o nome chinês restaurado, com bytes / sha256 / written via: node-fs; o inbox_list do mesmo turno lista 2 anexos)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>inbox_adopt</code> — o caminho host real de um anexo da caixa de entrada como entrada e o resultado de adoção real (nome chinês restaurado phone-inbox/季度报表.csv, bytes 111, sha256, written via: node-fs, e o caminho relativo do workspace). A sessão é um fixture construído a partir das saídas reais, não um mockup.</sub>
 
 # dsh-phone-inbox
+
+Versão atual `0.1.15`.
 
 **Transforme um anexo do telefone em um arquivo endereçável do espaço de trabalho — sem abrir canal novo e sem copiar demais.**
 
@@ -339,6 +340,8 @@ O `prepublishOnly` executa o portão novamente, então uma publicação não pod
 | `tests/` | vitest, com um diretório de caixa de entrada por teste |
 | `docs/assets/` | O banner hero e os diagramas de estrutura claro/escuro usados por este README |
 | `scripts/gen-readme-assets.py` | Gera programaticamente `docs/assets/dsh-phone-inbox-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-phone-inbox-flow-v5-{light,dark}.svg` |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a entrada real do repositório (fixtures de teste / documentos incluídos) foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); os spec / fixtures / facts / asserções deste lote estão arquivados em `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/`). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 Os diagramas são gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + sonda de fonte Pillow) e podem ser reexecutados: `python scripts/gen-readme-assets.py`.
 

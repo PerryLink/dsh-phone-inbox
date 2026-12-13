@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phone-inbox-hero-en-dark.webp">
-  <img src="docs/assets/dsh-phone-inbox-hero-en-light.webp" width="100%" alt="dsh-phone-inbox hero: the plugin name and value lines on the left; on the right one attachment — saved outside the workspace by the bridge as __.csv, with the sender's name still in the marker — becomes an addressable path under phone-inbox/ after inbox_adopt's four checks.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-en-light.webp" width="100%" alt="dsh-phone-inbox hero: the plugin name and value lines on the left; on the right one attachment — saved outside the workspace by the bridge as __.csv, with the sender's name still in the marker — becomes an addressable path under phone-inbox/ after inbox_adopt's four checks.">
 </picture>
 
 # dsh-phone-inbox
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-phone-inbox
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phone-inbox-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-phone-inbox-flow-v5-light.svg" width="100%" alt="dsh-phone-inbox structure: the read-only inbox_list confluence on top — bridge text markers, structured attachment blocks and the off-by-default tempdir scan feed matching, merging, stat and ordering, then branch into items[], emptyReason and { ok: false, reason }; below, inbox_adopt's four-gate ladder, where one copy crosses the workspace boundary through ctx.fs.writeText or node:fs into the workspace relativePath.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow-v5-light.svg" width="100%" alt="dsh-phone-inbox structure: the read-only inbox_list confluence on top — bridge text markers, structured attachment blocks and the off-by-default tempdir scan feed matching, merging, stat and ordering, then branch into items[], emptyReason and { ok: false, reason }; below, inbox_adopt's four-gate ladder, where one copy crosses the workspace boundary through ctx.fs.writeText or node:fs into the workspace relativePath.">
 </picture>
 
 ## Three-step setup
@@ -121,7 +121,7 @@ Returns `{ ok: true, item }` with `hostPath`, `workspacePath`, `relativePath`, `
 
 ### Examples
 
-![dsh-phone-inbox: illustrative terminal-output render](docs/assets/dsh-phone-inbox-demo.gif)
+![dsh-phone-inbox: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-demo.gif)
 
 *Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 

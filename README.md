@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phone-inbox-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-phone-inbox-hero-zh-light.webp" width="100%" alt="dsh-phone-inbox 配图：左列是插件名与价值句；右侧是一份附件——桥落在工作区之外、磁盘名被压成 __.csv，标记里仍带着原名，经 inbox_adopt 的四道检查后成为工作区里可寻址的 phone-inbox/材料.csv。">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-hero-zh-light.webp" width="100%" alt="dsh-phone-inbox 配图：左列是插件名与价值句；右侧是一份附件——桥落在工作区之外、磁盘名被压成 __.csv，标记里仍带着原名，经 inbox_adopt 的四道检查后成为工作区里可寻址的 phone-inbox/材料.csv。">
 </picture>
 
 # dsh-phone-inbox
@@ -128,7 +128,7 @@ reason: not-in-inbox
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-phone-inbox-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-phone-inbox-flow-v5-light.svg" width="100%" alt="dsh-phone-inbox 结构图：上半是 inbox_list 的只读汇流——桥的文本标记、结构化附件块与默认关闭的 tempdir 扫描汇入匹配、合并、stat、排序，再分叉成 items[]、emptyReason 与 { ok: false, reason }；下半是 inbox_adopt 的四道门禁竖梯，一次复制跨过工作区边界，按 ctx.fs.writeText 或 node:fs 两条写通道落到工作区的 relativePath。">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-phone-inbox/main/docs/assets/dsh-phone-inbox-flow-v5-light.svg" width="100%" alt="dsh-phone-inbox 结构图：上半是 inbox_list 的只读汇流——桥的文本标记、结构化附件块与默认关闭的 tempdir 扫描汇入匹配、合并、stat、排序，再分叉成 items[]、emptyReason 与 { ok: false, reason }；下半是 inbox_adopt 的四道门禁竖梯，一次复制跨过工作区边界，按 ctx.fs.writeText 或 node:fs 两条写通道落到工作区的 relativePath。">
 </picture>
 
 ## 三步上手

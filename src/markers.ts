@@ -85,11 +85,19 @@ export function createMarkerMatcher(markers: ResolvedConfig['markers']): MarkerM
     }
   })
 
-  const firstGroup = (regex: RegExp, text: string): string | null => {
+  interface GroupMatch {
+    value: string
+    index: number
+  }
+
+  const allGroups = (regex: RegExp, text: string): GroupMatch[] => {
     regex.lastIndex = 0
-    const match = regex.exec(text)
-    const captured = match?.[1]
-    return captured === undefined ? null : captured.trim()
+    const out: GroupMatch[] = []
+    for (const match of text.matchAll(regex)) {
+      const captured = match[1]?.trim()
+      if (captured !== undefined && captured !== '') out.push({ value: captured, index: match.index ?? 0 })
+    }
+    return out
   }
 
   return {
@@ -106,27 +114,45 @@ export function createMarkerMatcher(markers: ResolvedConfig['markers']): MarkerM
       // three lies instead of one fact.
       const byPath = new Map<string, { kind: MarkerKind; recovered: string | null }[]>()
       for (const entry of compiled) {
-        const recovered = entry.name === null ? null : firstGroup(entry.name, text)
+        const recoveredNames = entry.name === null ? [] : allGroups(entry.name, text)
         entry.path.lastIndex = 0
-        for (const match of text.matchAll(entry.path)) {
+        const pathMatches = [...text.matchAll(entry.path)]
+        pathMatches.forEach((match, pathIndex) => {
           // The path is the first capturing group. A template may add further
           // groups for its own purposes, but only the first is the path.
           const raw = match[1]?.trim()
-          if (raw === undefined || raw === '' || raw.length > MAX_PATH_CHARS) continue
+          if (raw === undefined || raw === '' || raw.length > MAX_PATH_CHARS) return
           // A "path" that starts with a JSON shape is a structured payload that
           // happens to contain the wording, not a saved-file line. Skip it
           // rather than reporting a path that cannot exist.
-          if (/^[[{]/u.test(raw)) continue
+          if (/^[[{]/u.test(raw)) return
           const hostPath = normalizeCaptured(raw)
           // The bridge always writes an absolute path; anything else is prose
           // that merely resembles the wording. The check is separator-led rather
           // than `path.isAbsolute`, because a POSIX absolute path must still be
           // recognized on a Windows host (and vice versa).
-          if (hostPath === '' || !isAbsolutePath(hostPath)) continue
+          if (hostPath === '' || !isAbsolutePath(hostPath)) return
+          // Pair each path with its own original name: multiple files can arrive
+          // in one message. With equal counts the order is the bridge's order;
+          // otherwise use the closest name before this path (then the first name,
+          // so a single-name message still labels its path).
+          let recovered: string | null = null
+          if (recoveredNames.length > 0) {
+            if (recoveredNames.length === pathMatches.length) {
+              recovered = recoveredNames[pathIndex]?.value ?? null
+            } else {
+              const pathPos = match.index ?? 0
+              let best: GroupMatch | undefined
+              for (const candidate of recoveredNames) {
+                if (candidate.index <= pathPos && (best === undefined || candidate.index > best.index)) best = candidate
+              }
+              recovered = (best ?? recoveredNames[0])?.value ?? null
+            }
+          }
           const candidates = byPath.get(hostPath) ?? []
           candidates.push({ kind: entry.kind, recovered })
           byPath.set(hostPath, candidates)
-        }
+        })
       }
       const found: InboundMarker[] = []
       for (const [hostPath, candidates] of byPath) {

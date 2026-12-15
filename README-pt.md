@@ -6,7 +6,7 @@
 
 # dsh-phone-inbox
 
-Versão atual `0.1.15`.
+Versão atual `0.1.16`.
 
 **Transforme um anexo do telefone em um arquivo endereçável do espaço de trabalho — sem abrir canal novo e sem copiar demais.**
 
@@ -17,7 +17,7 @@ A caixa de entrada de anexos da sessão para o DeepSeek Harness: liste os anexos
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-phone-inbox?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phone-inbox)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-phone-inbox/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-phone-inbox/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -269,7 +269,7 @@ Não: `dsh-wechat` é uma fonte opcional, não uma dependência do pacote. O plu
 
 - As leituras não são cercadas pelo sandbox fs do hospedeiro (a cerca envolve apenas `writeText`/`editText`), então este plugin aplica sua própria contenção em **ambas** as pontas da cópia.
 - O canal de escrita `fs` passa por `ctx.fs.writeText` com a política de sandbox do escopo da sessão, então um backend restritivo o cerca exatamente como cerca a ferramenta `write`. O canal `node` contorna essa cerca por construção; ele existe porque `ctx.fs` não tem API de escrita de bytes. O `copyMethod` devolvido sempre diz qual foi executado.
-- `auto` prefere o serviço fs para texto e recorre a `node:fs`; o motivo do recuo é registrado e o canal é informado, nunca implícito.
+- `auto` prefere o serviço fs para texto e só recorre a `node:fs` quando o hospedeiro não oferece serviço fs; uma recusa do fs nunca é contornada; o canal é informado, nunca implícito.
 - A varredura do diretório temporário não consegue provar a qual conversa um arquivo pertence. Por isso está desligada por padrão e por isso suas entradas carregam o próprio `source`.
 - Não há garantia de que o diretório de caixa de entrada da ponte seja privado (uma refatoração da ponte removeu o tratamento explícito de `0o700`/`0o600`). Este plugin não assume o contrário.
 - A validação em tempo de carga falha alto: `writeChannel` inválido, números fora dos limites e regex de marcador malformadas lançam na montagem em vez de virarem uma caixa de entrada vazia em silêncio.
@@ -305,7 +305,7 @@ Não: `dsh-wechat` é uma fonte opcional, não uma dependência do pacote. O plu
 
 | Dimensão | Estado |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh` declara o intervalo OR canônico de seis cláusulas do ecossistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.8-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; este README usa `>=0.2.2-rc.4` como piso de execução. O hospedeiro avalia `peerDependencies` no preflight e desativa silenciosamente uma linha de plugin cujo intervalo não admita a versão em execução. |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh` declara o intervalo OR canônico de sete cláusulas do ecossistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; o piso histórico de execução era `>=0.2.2-rc.4`. Com `engines.dsh` declarado, o host admite a linha só por essa faixa e ignora `peerDependencies`; uma faixa de peer decide a admissão apenas quando `engines.dsh` está ausente. |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataforma | Onde o DSH rodar (host puro, zero dependências de runtime; sem metade de navegador, sem UI) |
 | Modelo | Modelos de texto são totalmente suportados; anexos são tratados como caminhos e marcadores de texto, sem exigência de visão |

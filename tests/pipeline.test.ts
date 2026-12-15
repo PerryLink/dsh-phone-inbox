@@ -8,7 +8,7 @@
  * cheaper than serialising the whole file.
  */
 
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
@@ -196,7 +196,7 @@ describe('adopt pipeline', () => {
     expect(writes).toHaveLength(1)
   })
 
-  it('never silently substitutes node:fs for an explicit fs channel, but does fall back under auto', async () => {
+  it('never silently substitutes node:fs for an explicit fs channel, but does fall back under auto when the host has no fs service', async () => {
     const hostPath = await put('nofs.csv', 'a,b\n1,2\n')
     const instance = provider({ writeChannel: 'fs' })
     const session = await listedSession(instance, hostPath, 'nofs.csv')
@@ -249,6 +249,21 @@ describe('adopt pipeline', () => {
     expect(adopted.detail).toContain('FS_SANDBOX_DENIED')
   })
 
+  it('auto never bypasses an fs-service refusal with node:fs', async () => {
+    const hostPath = await put('denied.csv', 'a\n1\n')
+    const host = {
+      fs: {
+        resolve: async () => { throw new Error('FS_SANDBOX_DENIED') },
+        writeText: async () => { throw new Error('unreachable') },
+      },
+    }
+    const adopted = await provider({}, host).adopt(sessionWith([]), { path: hostPath })
+    expect(adopted.ok).toBe(false)
+    if (adopted.ok) return
+    expect(adopted.reason).toBe(ADOPT_REASONS.writeFailed)
+    expect(adopted.detail).toContain('FS_SANDBOX_DENIED')
+  })
+
   it('honours restoreOriginalName: false by keeping the on-disk leaf name', async () => {
     const hostPath = await put('材料.csv', 'a\n1\n')
     const instance = provider({ restoreOriginalName: false })
@@ -271,6 +286,40 @@ describe('adopt pipeline', () => {
     expect(path.basename(first.item.workspacePath ?? '')).toBe('材料.csv')
     expect(path.basename(second.item.workspacePath ?? '')).toBe('材料-1.csv')
     expect(await readFile(first.item.workspacePath ?? '', 'utf8')).toBe('a\n1\n')
+  })
+
+  it('recovers the original name in adopt even without a prior inbox_list call', async () => {
+    const hostPath = await put('恢复名.csv', 'a\n1\n')
+    const instance = provider()
+    const session = sessionWith([saved(hostPath, '恢复名.csv')])
+    const adopted = await instance.adopt(session, { path: hostPath })
+    expect(adopted.ok).toBe(true)
+    if (!adopted.ok) return
+    expect(path.basename(adopted.item.workspacePath ?? '')).toBe('恢复名.csv')
+    expect(adopted.item.nameRestored).toBe(true)
+  })
+
+  it('refuses a source symlink inside the inbox that resolves outside it', async () => {
+    if (process.platform === 'win32') return
+    const outside = path.join(root, 'secret.csv')
+    await writeFile(outside, 'secret\n', 'utf8')
+    const link = path.join(inbox, `${Date.now()}-ab12cd34-leak.csv`)
+    await symlink(outside, link)
+    const adopted = await provider().adopt(sessionWith([]), { path: link })
+    expect(adopted.ok).toBe(false)
+    if (!adopted.ok) expect(adopted.reason).toBe(ADOPT_REASONS.notInInbox)
+  })
+
+  it('refuses a destination directory symlink that resolves outside the workspace', async () => {
+    if (process.platform === 'win32') return
+    const hostPath = await put('escape.csv', 'a\n1\n')
+    const outsideDir = path.join(root, 'outside-dest')
+    await mkdir(outsideDir, { recursive: true })
+    const linkDir = path.join(workspace, 'escape-dir')
+    await symlink(outsideDir, linkDir)
+    const adopted = await provider().adopt(sessionWith([]), { path: hostPath, subdir: 'escape-dir' })
+    expect(adopted.ok).toBe(false)
+    if (!adopted.ok) expect([ADOPT_REASONS.notInInbox, ADOPT_REASONS.writeFailed]).toContain(adopted.reason)
   })
 
   it('keeps the adopted file inside the configured subdirectory and inside the workspace', async () => {

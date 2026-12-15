@@ -53,13 +53,14 @@ export function providerNames(): string[] {
  * Resolve the inbox directory. The bridge's default is
  * `~/.dsh-wechat/tempfile`, and it is derived here rather than assumed so a
  * deployment that moved `storageDir` can point the plugin at the real place.
- * @param configured - the raw `inboxDir` config value.
- * @returns the absolute inbox directory (`''` only when explicitly configured so).
+ * @param configured - the raw `inboxDir` config value; empty/whitespace means
+ *   the bridge's default directory, matching the bundled patch and README.
+ * @returns the absolute inbox directory.
  */
 export function resolveInboxDir(configured: string | undefined): string {
   if (configured === undefined) return DEFAULT_INBOX_DIR
   const trimmed = configured.trim()
-  if (trimmed === '') return ''
+  if (trimmed === '') return DEFAULT_INBOX_DIR
   return path.resolve(trimmed)
 }
 

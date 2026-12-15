@@ -6,7 +6,7 @@
 
 # dsh-phone-inbox
 
-当前版本 `0.1.15`。
+当前版本 `0.1.16`。
 
 **把手机发来的附件变成工作区里的可寻址文件——不新开通道，也不复制多余的东西。**
 
@@ -17,7 +17,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-phone-inbox?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phone-inbox)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-phone-inbox/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-phone-inbox/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -269,7 +269,7 @@ profile patch 覆盖示例：
 
 - 读不受宿主 fs 沙箱围栏（围栏只包 `writeText`/`editText`），因此本插件在复制的**两端**都自己做包含判定。
 - `fs` 写通道走 `ctx.fs.writeText` 并带会话作用域的沙箱策略，所以限制型后端会像围栏 `write` 工具一样围栏它。`node` 通道按构造绕过该围栏；它存在的原因是 `ctx.fs` 没有字节写 API。返回的 `copyMethod` 永远说明到底哪条通道写了。
-- `auto` 对文本优先走 fs 服务、失败回退 `node:fs`；回退原因被记录、通道被上报，绝不靠暗示。
+- `auto` 对文本优先走 fs 服务；仅当宿主没有 fs 服务时回退 `node:fs`，fs 服务拒绝写入时绝不绕过沙箱；通道被上报，绝不靠暗示。
 - 目录扫描无法证明某个文件属于哪次对话。这正是它默认关闭、且其条目自带 `source` 的原因。
 - 桥的 inbox 目录不保证是私有的（一次桥重构移除了显式的 `0o700`/`0o600` 处理）。本插件不假设它私有。
 - 加载期校验响亮失败：非法 `writeChannel`、越界数值、非法 marker 正则都在挂载时抛错，不会变成静默的空收件箱。
@@ -305,7 +305,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh` 声明生态的六段 OR 区间：`>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.8-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`；本 README 以 `>=0.2.2-rc.4` 为运行时下限。宿主在 preflight 评估 `peerDependencies`，区间不匹配的插件行会被静默禁用。 |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh` 声明生态的七段 OR 区间：`>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；本 README 的历史运行时下限为 `>=0.2.2-rc.4`。声明 `engines.dsh` 时宿主只按该区间准入并忽略 `peerDependencies`；仅在未声明 `engines.dsh` 时才由 peer 区间决定准入。 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 任何 DSH 可运行处（纯 host、零运行时依赖；无浏览器半、无 UI） |
 | 模型 | 文本模型完全支持；附件以路径与文本标记处理，不要求视觉能力 |

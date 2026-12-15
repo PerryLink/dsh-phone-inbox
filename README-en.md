@@ -6,7 +6,7 @@
 
 # dsh-phone-inbox
 
-Current version `0.1.15`.
+Current version `0.1.16`.
 
 **Turn a phone attachment into an addressable workspace file — no new channel, no needless copy.**
 
@@ -17,7 +17,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-phone-inbox?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phone-inbox)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-phone-inbox/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-phone-inbox/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -269,7 +269,7 @@ No: `dsh-wechat` is an optional source, not a package dependency. The plugin dep
 
 - Reads are not fenced by the host's fs sandbox (the fence wraps only `writeText`/`editText`), so this plugin enforces its own containment on **both** ends of the copy.
 - The `fs` write channel goes through `ctx.fs.writeText` with the session-scoped sandbox policy, so a confining backend fences it exactly as it fences the `write` tool. `node` bypasses that fence by construction; it exists because `ctx.fs` has no byte-write API. The returned `copyMethod` always says which one ran.
-- `auto` prefers the fs service for text and falls back to `node:fs`; the fallback reason is recorded and the channel is reported, never implied.
+- `auto` prefers the fs service for text and falls back to `node:fs` only when the host provides no fs service; an fs refusal is never bypassed; the channel is reported, never implied.
 - The tempdir scan cannot prove which conversation a file belongs to. That is why it is off by default and why its items carry their own `source`.
 - The bridge's inbox directory is not guaranteed to be private (a bridge refactor removed the explicit `0o700`/`0o600` handling). This plugin does not assume otherwise.
 - Load-time validation fails loud: an invalid `writeChannel`, out-of-bounds numbers, and malformed marker regexes throw at mount instead of turning into a silently empty inbox.
@@ -305,7 +305,7 @@ No: `dsh-wechat` is an optional source, not a package dependency. The plugin dep
 
 | Dimension | Status |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh` declares the ecosystem's six-clause OR range: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.11-0 <0.2.0 \|\| >=0.1.8-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; this README uses `>=0.2.2-rc.4` as the runtime floor. The host evaluates `peerDependencies` at preflight and silently disables a plugin row whose range does not admit the running version. |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh` declares the ecosystem's seven-clause OR range: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; the historical runtime floor was `>=0.2.2-rc.4`. When `engines.dsh` is declared, the host admits the row from that range alone and ignores `peerDependencies`; a peer range decides admission only when `engines.dsh` is absent. |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platform | Anywhere DSH runs (pure host, zero runtime dependencies; no browser half, no UI) |
 | Model | Text models are fully supported; attachments are handled as paths and text markers, with no vision requirement |

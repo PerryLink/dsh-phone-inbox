@@ -6,7 +6,7 @@
 
 # dsh-phone-inbox
 
-Versión actual `0.1.15`.
+Versión actual `0.1.16`.
 
 **Convierte un adjunto del teléfono en un archivo direccionable del espacio de trabajo: sin abrir un canal nuevo y sin copiar de más.**
 
@@ -17,7 +17,7 @@ La bandeja de entrada de adjuntos de la sesión para DeepSeek Harness: enumera l
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-phone-inbox?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-phone-inbox)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-phone-inbox/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-phone-inbox/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -269,7 +269,7 @@ No: `dsh-wechat` es una fuente opcional, no una dependencia del paquete. El plug
 
 - Las lecturas no están cercadas por el sandbox fs del anfitrión (la cerca solo envuelve `writeText`/`editText`), así que este plugin aplica su propia contención en **ambos** extremos de la copia.
 - El canal de escritura `fs` pasa por `ctx.fs.writeText` con la política de sandbox del ámbito de sesión, así que un backend restrictivo lo cerca exactamente igual que cerca la herramienta `write`. `node` omite esa cerca por construcción; existe porque `ctx.fs` no tiene API de escritura de bytes. El `copyMethod` devuelto siempre dice cuál se ejecutó.
-- `auto` prefiere el servicio fs para texto y recurre a `node:fs`; el motivo del repliegue se registra y el canal se informa, nunca se insinúa.
+- `auto` prefiere el servicio fs para texto y solo recurre a `node:fs` cuando el anfitrión no ofrece servicio fs; una negativa de fs nunca se elude; el canal se informa, nunca se insinúa.
 - El escaneo del directorio temporal no puede demostrar a qué conversación pertenece un archivo. Por eso está desactivado por defecto y por eso sus entradas llevan su propio `source`.
 - No se garantiza que el directorio de bandeja del puente sea privado (una refactorización del puente eliminó el manejo explícito de `0o700`/`0o600`). Este plugin no supone lo contrario.
 - La validación en carga falla en voz alta: un `writeChannel` inválido, números fuera de rango y regex de marcador mal formadas lanzan al montar en lugar de convertirse en una bandeja vacía en silencio.
@@ -305,7 +305,7 @@ No: `dsh-wechat` es una fuente opcional, no una dependencia del paquete. El plug
 
 | Dimensión | Estado |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh` declara el rango OR canónico de seis cláusulas del ecosistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.8-0 <0.2.0 \|\| >=0.2.0-0 <0.3.0 \|\| >=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; este README usa `>=0.2.2-rc.4` como piso de ejecución. El anfitrión evalúa `peerDependencies` en el preflight y desactiva silenciosamente una fila de plugin cuyo rango no admita la versión en ejecución. |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh` declara el rango OR canónico de siete cláusulas del ecosistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; el piso histórico de ejecución era `>=0.2.2-rc.4`. Con `engines.dsh` declarado, el host admite la fila solo por ese rango e ignora `peerDependencies`; un rango de peer decide la admisión solo cuando falta `engines.dsh`. |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataforma | Dondequiera que corra DSH (host puro, cero dependencias de ejecución; sin mitad de navegador, sin UI) |
 | Modelo | Los modelos de texto son totalmente compatibles; los adjuntos se manejan como rutas y marcadores de texto, sin requisito de visión |

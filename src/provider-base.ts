@@ -22,7 +22,7 @@
  */
 
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { lstat, mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import type { Session } from '@deepseek-ai/dsh-session'
@@ -126,9 +126,9 @@ export abstract class BasePhoneInboxService implements InboxProvider {
   protected unresolvedBlocks = 0
 
   /**
-   * Why the `auto` channel fell back from the fs service to `node:fs` on the
-   * last write (`undefined` when it did not fall back). Diagnostic only: it
-   * never changes what was written, it only makes the fallback explainable.
+   * Why the last fs-service text write failed (`undefined` when it did not
+   * fail). Diagnostic only: the auto channel no longer falls back to node:fs on
+   * a refusal, so this records the policy/transport error that was surfaced.
    */
   lastFallbackReason: string | undefined
 
@@ -447,6 +447,16 @@ export abstract class BasePhoneInboxService implements InboxProvider {
         `${source.target} is not inside the inbox directory ${source.root}; this plugin only adopts files the bridge saved there`,
       )
     }
+    // `contains` is lexical. Resolve both ends so a symlink inside the inbox
+    // pointing elsewhere cannot smuggle an arbitrary host file into the workspace.
+    const realInbox = await realpath(inboxDir).catch(() => undefined)
+    const realSource = await realpath(source.target).catch(() => undefined)
+    if (realInbox !== undefined && realSource !== undefined && !contains(realInbox, realSource).inside) {
+      return this.fail(
+        ADOPT_REASONS.notInInbox,
+        `${source.target} resolves outside the inbox directory ${realInbox}; this plugin only adopts files the bridge saved there`,
+      )
+    }
     const stats = await stat(source.target).catch(() => undefined)
     if (stats === undefined) return this.fail(ADOPT_REASONS.sourceMissing, `${source.target} does not exist`)
     if (!stats.isFile()) return this.fail(ADOPT_REASONS.sourceNotFile, `${source.target} is not a regular file`)
@@ -464,7 +474,14 @@ export abstract class BasePhoneInboxService implements InboxProvider {
     const leaf = path.basename(source.target)
     const fallback = safeBasename(leaf, 'attachment').name
     const requestedName = request.name !== undefined && request.name.trim() !== '' ? request.name : undefined
-    const candidateName = requestedName ?? this.preferredName(source.target, fallback)
+    let candidateName = requestedName
+    if (candidateName === undefined) {
+      // Name recovery is derived from the calling session's own message history;
+      // refresh it here so adopt does not depend on a previous inbox_list call or
+      // on a map left behind by another session.
+      this.historyBatch(session)
+      candidateName = this.preferredName(source.target, fallback)
+    }
     const name = safeBasename(candidateName, fallback).name
     const overwrite = request.overwrite === true
     const channel: WriteChannel = isChannel(request.channel) ? request.channel : this.config.writeChannel
@@ -475,6 +492,8 @@ export abstract class BasePhoneInboxService implements InboxProvider {
 
     const planned = await this.planDestination(subdir, name, overwrite)
     if ('failed' in planned) return planned.failed
+    const destinationProblem = await this.guardDestination(workspace, planned.target)
+    if (destinationProblem !== undefined) return destinationProblem
     const written = await this.write(planned.target, data, channel, session)
     if ('failed' in written) return written.failed
 
@@ -537,6 +556,45 @@ export abstract class BasePhoneInboxService implements InboxProvider {
   }
 
   /**
+   * Refuse a destination whose parent resolves outside the workspace or whose
+   * final path is a symlink (writing through either would escape the workspace).
+   * @param workspace - the session workspace root.
+   * @param target - the planned destination path.
+   * @returns an AdoptResult failure, or undefined when the destination is safe.
+   */
+  protected async guardDestination(workspace: string, target: string): Promise<AdoptResult | undefined> {
+    const parent = path.dirname(target)
+    try {
+      const realWorkspace = await realpath(workspace)
+      // Check the nearest existing ancestor BEFORE creating anything: a
+      // symlinked directory component inside the workspace must not let mkdir
+      // materialise directories outside it.
+      let ancestor = parent
+      for (;;) {
+        const existing = await realpath(ancestor).catch(() => undefined)
+        if (existing !== undefined) {
+          if (!contains(realWorkspace, existing).inside) {
+            return this.fail(ADOPT_REASONS.notInInbox, `destination directory ${parent} resolves outside the workspace ${workspace}`)
+          }
+          break
+        }
+        const next = path.dirname(ancestor)
+        if (next === ancestor) {
+          return this.fail(ADOPT_REASONS.writeFailed, `could not find an existing parent for ${target}`)
+        }
+        ancestor = next
+      }
+      const info = await lstat(target).catch(() => undefined)
+      if (info?.isSymbolicLink()) {
+        return this.fail(ADOPT_REASONS.destinationExists, `${target} is a symbolic link; refusing to write through it`)
+      }
+    } catch (error) {
+      return this.fail(ADOPT_REASONS.writeFailed, `could not verify the destination ${target}: ${error instanceof Error ? error.message : String(error)}`)
+    }
+    return undefined
+  }
+
+  /**
    * Write the bytes through the requested channel.
    * @param target - the absolute destination.
    * @param data - the bytes.
@@ -581,16 +639,17 @@ export abstract class BasePhoneInboxService implements InboxProvider {
     if (channel === 'node') return tryNode()
     if (channel === 'fs') return tryFs()
     // `auto`: prefer the host fs service where the bytes are text (it honours the
-    // fs sandbox policy), and fall back to node:fs when that service is missing
-    // or refuses — the returned `copyMethod` always says which one ran.
+    // fs sandbox policy). Fall back to node:fs only when the host provides no fs
+    // service at all; an explicit policy refusal stays a failure so auto can never
+    // bypass the sandbox fence. The returned `copyMethod` says which one ran.
     if (isTextName(target)) {
+      const fs = this.services().fs
+      const fsUsable = fs !== undefined && typeof fs.resolve === 'function' && typeof fs.writeText === 'function'
+      if (!fsUsable) return tryNode()
       const viaFs = await tryFs()
       if (!('failed' in viaFs)) return viaFs
-      // The fs service was preferred for text but did not write. Record why, so
-      // a caller that later sees `node-fs` can tell a policy refusal from a
-      // missing service instead of guessing.
       this.lastFallbackReason = errors[errors.length - 1] ?? 'ctx.fs refused the write'
-      return tryNode()
+      return viaFs
     }
     return tryNode()
   }

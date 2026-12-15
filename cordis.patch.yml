@@ -50,8 +50,8 @@
         # file name usable.
         restoreOriginalName: true
         # Preferred write channel: `auto` (fs service for text extensions, node
-        # otherwise), `fs` (host fs service only — text, honours the fs sandbox
-        # policy), or `node` (bytes directly).
+        # otherwise; an fs refusal is never bypassed), `fs` (host fs service only
+        # — text, honours the fs sandbox policy), or `node` (bytes directly).
         writeChannel: auto
         # Also register adopted bytes as a durable host attachment. Off by
         # default: attachment objects are never garbage-collected.

@@ -1,10 +1,17 @@
+# Changelog
+
+## [0.1.16] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups: multi-attachment marker name recovery, README structure/engine-doc alignment, and DSH 0.3.x compatibility docs.
+- Docs: repaired the six-language README structure (README-en.md back on the 14-section template, stray appendix sections removed, absolute image URLs, hyphenated language links; README-zh.md is the hyphenated Chinese copy) and the README sync gate now checks all six READMEs. Both changes were previously under Unreleased.
+
 ## [0.1.15] - 2026-12-13
 
 ### Changed
 
 - Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `inbox_list` / `inbox_adopt` output (2 inbound attachments with the CJK name recovered; the CSV adopted into the workspace as `phone-inbox/季度报表.csv`, bytes 111, sha256, written via node-fs). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.1.15. Generated banner/flow/demo images stay in docs/assets. No code/API change.
-
-# Changelog
 
 ## [0.1.3] - 2026-10-18
 
@@ -23,11 +30,6 @@ All notable changes to `dsh-phone-inbox` are recorded here. The format follows
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-
-### Fixed
-
-- Docs: repaired the six-language README structure. A branch merge had left README-en.md on the 14-section template while README.md and the four translations carried stray appendix sections (20 `## ` headings, including Chinese stubs appended to the Spanish, Portuguese and Hindi files and hybrid bodies). The five affected READMEs were reconstructed from the last coherent pre-merge state, re-stamped against DeepSeek Harness 0.3.0-rc.1 (2026-12-12), given hyphenated language links and absolute image URLs; README-zh.md is the hyphenated Chinese copy. All six now share 14 sections.
-- The README sync gate now checks all six READMEs, including README-en.md as its comment always claimed (the file list had silently omitted it). Docs only, no package bump.
 
 ## [0.1.14] - 2026-12-13
 

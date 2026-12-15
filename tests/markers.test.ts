@@ -126,6 +126,16 @@ describe('marker matching', () => {
     expect(second).toHaveLength(1)
   })
 
+  it('pairs each file in one message with its own original name', () => {
+    const first = '/home/somebody/.dsh-wechat/tempfile/1750000000100-ab12cd34-___.csv'
+    const second = '/home/somebody/.dsh-wechat/tempfile/1750000000101-ab12cd34-___.csv'
+    const found = matcher.match(`${savedFile(first, '甲.csv')}\n${savedFile(second, '乙.csv')}`)
+    expect(found).toHaveLength(2)
+    const byPath = new Map(found.map((item) => [item.hostPath, item]))
+    expect(byPath.get(first)?.displayName).toBe('甲.csv')
+    expect(byPath.get(second)?.displayName).toBe('乙.csv')
+  })
+
   it('reads text parts and ignores non-text parts', () => {
     expect(textPartsOf('plain')).toEqual(['plain'])
     expect(textPartsOf([{ type: 'image', data: 'x' }, { type: 'text', text: 'kept' }])).toEqual(['kept'])

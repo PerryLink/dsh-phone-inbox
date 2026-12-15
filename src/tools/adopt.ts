@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The `inbox_adopt` model tool: copy one inbound attachment into the session
  * workspace so a workspace-confined consumer can read it.
  * @module dsh-phone-inbox/tools/adopt
@@ -57,7 +57,7 @@ export function defineAdoptTool(service: InboxProvider) {
       path: { type: 'string', required: true, description: 'Absolute host path of the attachment, exactly as inbox_list reported it.' },
       name: { type: 'string', description: 'Override the adopted file name. Defaults to the sender\'s original name when the message carried one, else the on-disk leaf name.' },
       subdir: { type: 'string', description: `Workspace subdirectory to write into (defaults to the configured defaultSubdir, ${service.config.defaultSubdir}).` },
-      channel: { type: 'string', enum: ['auto', 'fs', 'node'], description: 'Write channel: `fs` uses the host fs service (text only, honours the fs sandbox policy), `node` writes bytes directly, `auto` (default) picks the fs service for text extensions and node otherwise.' },
+      channel: { type: 'string', enum: ['auto', 'fs', 'node'], description: 'Write channel: `fs` uses the host fs service (text only, honours the fs sandbox policy), `node` writes bytes directly, `auto` (default) picks the fs service for text extensions and node:fs otherwise; auto only falls back to node:fs when the host has no fs service, never to bypass an fs refusal.' },
       overwrite: { type: 'boolean', description: 'Replace an existing destination file instead of adding a numeric suffix (default false).' },
       register: { type: 'boolean', description: 'Also register the bytes as a durable host attachment (defaults to the configured registerAttachment, false). Attachment objects are never garbage-collected, so this leaves a permanent copy.' },
     },

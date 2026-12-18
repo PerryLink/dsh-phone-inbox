@@ -6,13 +6,13 @@
 
 # dsh-phone-inbox
 
-Versión actual `0.1.16`.
+Versión actual `0.1.17`.
 
 **Convierte un adjunto del teléfono en un archivo direccionable del espacio de trabajo: sin abrir un canal nuevo y sin copiar de más.**
 
 La bandeja de entrada de adjuntos de la sesión para DeepSeek Harness: enumera los adjuntos del teléfono (puente de WeChat) que **esta conversación** recibió realmente, adopta uno en el espacio de trabajo cuando se pida y recupera el nombre de archivo que el puente destrozó.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -305,7 +305,7 @@ No: `dsh-wechat` es una fuente opcional, no una dependencia del paquete. El plug
 
 | Dimensión | Estado |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh` declara el rango OR canónico de siete cláusulas del ecosistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; el piso histórico de ejecución era `>=0.2.2-rc.4`. Con `engines.dsh` declarado, el host admite la fila solo por ese rango e ignora `peerDependencies`; un rango de peer decide la admisión solo cuando falta `engines.dsh`. |
+| Harness | `dsh-v0.3.0-rc.4`（2026-12-18）；`engines.dsh` declara el rango OR canónico de siete cláusulas del ecosistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; el piso histórico de ejecución era `>=0.2.2-rc.4`. Con `engines.dsh` declarado, el host admite la fila solo por ese rango e ignora `peerDependencies`; un rango de peer decide la admisión solo cuando falta `engines.dsh`. |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataforma | Dondequiera que corra DSH (host puro, cero dependencias de ejecución; sin mitad de navegador, sin UI) |
 | Modelo | Los modelos de texto son totalmente compatibles; los adjuntos se manejan como rutas y marcadores de texto, sin requisito de visión |

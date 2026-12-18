@@ -6,13 +6,13 @@
 
 # dsh-phone-inbox
 
-Versão atual `0.1.16`.
+Versão atual `0.1.17`.
 
 **Transforme um anexo do telefone em um arquivo endereçável do espaço de trabalho — sem abrir canal novo e sem copiar demais.**
 
 A caixa de entrada de anexos da sessão para o DeepSeek Harness: liste os anexos do telefone (ponte do WeChat) que **esta conversa** realmente recebeu, adote um no espaço de trabalho quando pedido e recupere o nome de arquivo que a ponte mutilou.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -305,7 +305,7 @@ Não: `dsh-wechat` é uma fonte opcional, não uma dependência do pacote. O plu
 
 | Dimensão | Estado |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh` declara o intervalo OR canônico de sete cláusulas do ecossistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; o piso histórico de execução era `>=0.2.2-rc.4`. Com `engines.dsh` declarado, o host admite a linha só por essa faixa e ignora `peerDependencies`; uma faixa de peer decide a admissão apenas quando `engines.dsh` está ausente. |
+| Harness | `dsh-v0.3.0-rc.4`（2026-12-18）；`engines.dsh` declara o intervalo OR canônico de sete cláusulas do ecossistema: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; o piso histórico de execução era `>=0.2.2-rc.4`. Com `engines.dsh` declarado, o host admite a linha só por essa faixa e ignora `peerDependencies`; uma faixa de peer decide a admissão apenas quando `engines.dsh` está ausente. |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataforma | Onde o DSH rodar (host puro, zero dependências de runtime; sem metade de navegador, sem UI) |
 | Modelo | Modelos de texto são totalmente suportados; anexos são tratados como caminhos e marcadores de texto, sem exigência de visão |

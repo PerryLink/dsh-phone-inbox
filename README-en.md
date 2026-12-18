@@ -6,13 +6,13 @@
 
 # dsh-phone-inbox
 
-Current version `0.1.16`.
+Current version `0.1.17`.
 
 **Turn a phone attachment into an addressable workspace file — no new channel, no needless copy.**
 
 The session's inbound attachment inbox for DeepSeek Harness: list the phone (WeChat bridge) attachments this conversation actually received, adopt one into the workspace on demand, and restore the file name the bridge mangled.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -305,7 +305,7 @@ No: `dsh-wechat` is an optional source, not a package dependency. The plugin dep
 
 | Dimension | Status |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh` declares the ecosystem's seven-clause OR range: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; the historical runtime floor was `>=0.2.2-rc.4`. When `engines.dsh` is declared, the host admits the row from that range alone and ignores `peerDependencies`; a peer range decides admission only when `engines.dsh` is absent. |
+| Harness | `dsh-v0.3.0-rc.4`（2026-12-18）；`engines.dsh` declares the ecosystem's seven-clause OR range: `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; the historical runtime floor was `>=0.2.2-rc.4`. When `engines.dsh` is declared, the host admits the row from that range alone and ignores `peerDependencies`; a peer range decides admission only when `engines.dsh` is absent. |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platform | Anywhere DSH runs (pure host, zero runtime dependencies; no browser half, no UI) |
 | Model | Text models are fully supported; attachments are handled as paths and text markers, with no vision requirement |

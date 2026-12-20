@@ -6,7 +6,7 @@
 
 # dsh-phone-inbox
 
-Current version `0.1.17`.
+Current version `0.1.18`.
 
 **Turn a phone attachment into an addressable workspace file — no new channel, no needless copy.**
 

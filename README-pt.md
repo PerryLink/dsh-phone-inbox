@@ -6,7 +6,7 @@
 
 # dsh-phone-inbox
 
-Versão atual `0.1.18`.
+Versão atual `0.1.19`.
 
 **Transforme um anexo do telefone em um arquivo endereçável do espaço de trabalho — sem abrir canal novo e sem copiar demais.**
 

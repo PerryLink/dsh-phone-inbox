@@ -31,6 +31,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.19] - 2026-12-21
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## [0.1.18] - 2026-12-20
 
 - Add v2 modules, tests and main-entry wiring.

@@ -5,7 +5,7 @@
 # composed config. A row's `id` must be unique within the layer stack; `name`
 # resolves the plugin module through the installed package (package.json#main).
 - insert:
-    - id: dsh-phone-inbox
+    - id: perrylink-phone-inbox
       name: dsh-phone-inbox
       config:
         # Master switch. `false` mounts nothing (no service, no tools).

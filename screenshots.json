@@ -1,19 +1,5 @@
 [
   {
-    "path": "docs/assets/dsh-phone-inbox-hero.png",
-    "kind": "hero",
-    "alt": "dsh-phone-inbox terminal output",
-    "caption": "Illustrative mockup: rendered from inbox_list/adopt output; 94 tests passing.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-phone-inbox-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-phone-inbox terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-phone-inbox-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-phone-inbox real tool-result card: the inbox_adopt call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real adopt result (the bridge leaf 1797170022884-a4bc88de-____.csv is adopted as workspace/phone-inbox/季度报表.csv with the sender's Chinese name restored, reporting bytes / sha256 / written via: node-fs; the same turn's inbox_list first lists 2 attachments)",

@@ -17,6 +17,7 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
+    "README-en.md",
     "README-zh.md",
     "README-es.md",
     "README-pt.md",
@@ -25,6 +26,7 @@
     "icon.svg",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/*",
     "PRIVACY.md"
   ],

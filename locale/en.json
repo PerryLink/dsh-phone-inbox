@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Phone inbox",
-    "description": "The session's inbound phone (WeChat bridge) attachment inbox: list what this conversation received and adopt one into the workspace"
+    "description": "The session's inbound phone (WeChat bridge) attachment inbox: list attachments received in the current conversation, adopt files into the session workspace on demand, and restore original filenames.",
+    "detail": "README-en.md"
   }
 }

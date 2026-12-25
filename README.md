@@ -90,7 +90,7 @@ DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `^22.19 || >=24` · 零运行时依赖 ·
 
 ## 生态与互操作
 
-`dsh-phone-inbox` 属于 PerryLink DSH 插件家族，与 `dsh-wechat`、`dsh-data-quality` 形成「手机传件 → 工作区领养 → 质量体检」链路；全家族 99 款插件目录见 [docs/family.md](docs/family.md)。
+`dsh-phone-inbox` 属于 PerryLink DSH 插件家族，与 `dsh-wechat`、`dsh-data-quality` 形成「手机传件 → 工作区领养 → 质量体检」链路；实时插件目录见 [docs/family.md](docs/family.md)。
 
 ## 开发与许可证
 

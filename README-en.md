@@ -22,9 +22,9 @@
 dsh plugin --profile web add dsh-phone-inbox
 ```
 
-2. Send a file from your phone through your connected WeChat bridge, then call `inbox_list` to inspect attachments received in the current session.
+2. Send a file from your phone through your connected WeChat bridge, then try in chat: `Use inbox_list to show phone attachments received in this session and adopt the latest one with inbox_adopt`.
 
-3. Call `inbox_adopt` to copy a selected attachment into `phone-inbox/`, restoring its original filename and returning the workspace-relative path and `sha256` digest.
+3. `inbox_adopt` copies the selected attachment into `phone-inbox/`, restores its original filename, and returns the workspace-relative path and `sha256` digest.
 
 ## Core Capabilities
 

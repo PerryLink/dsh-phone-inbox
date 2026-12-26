@@ -22,9 +22,9 @@
 dsh plugin --profile web add dsh-phone-inbox
 ```
 
-2. 通过已接入的微信桥向当前会话发送一份手机附件，然后在对话中调用 `inbox_list` 查看当前会话收到的附件列表。
+2. 通过已接入的微信桥向当前会话发送一份手机附件，然后在对话中直接试一句：`用 inbox_list 列出当前会话收到的手机附件，并把第一份用 inbox_adopt 领养到 phone-inbox/`。
 
-3. 调用 `inbox_adopt` 将目标附件按需复制到工作区 `phone-inbox/`，恢复原始中文名并拿到工作区相对路径与 `sha256` 校验值。
+3. `inbox_adopt` 会将目标附件按需复制到工作区 `phone-inbox/`，自动恢复原始中文名并返回工作区相对路径与 `sha256` 校验值。
 
 ## 核心能力
 

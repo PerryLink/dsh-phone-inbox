@@ -10,6 +10,11 @@
 
 *真实截图（2026-12-13，DSH `dsh-v0.3.0-rc.1`）：Web UI 中 `inbox_adopt` 将微信桥压坏的 `____.csv` 恢复为 `phone-inbox/季度报表.csv` 并记录 `bytes` / `sha256` / `written via: node-fs`。*
 
+
+### 装完后第一句试试
+
+> 使用 dsh-phone-inbox 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-phone-inbox` 是面向 DeepSeek Harness 的会话入站附件收件箱（零运行时依赖）：按当前会话权威记录列出手机（微信桥）发来的附件，按需领养进工作区 `phone-inbox/` 子目录，并把桥接压坏的中文文件名（如 `____.csv`）恢复为原始文件名。
@@ -25,6 +30,11 @@ dsh plugin --profile web add dsh-phone-inbox
 2. 通过已接入的微信桥向当前会话发送一份手机附件，然后在对话中直接试一句：`用 inbox_list 列出当前会话收到的手机附件，并把第一份用 inbox_adopt 领养到 phone-inbox/`。
 
 3. `inbox_adopt` 会将目标附件按需复制到工作区 `phone-inbox/`，自动恢复原始中文名并返回工作区相对路径与 `sha256` 校验值。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -70,7 +80,7 @@ dsh plugin --profile web add dsh-phone-inbox
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `^22.19 || >=24` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^22.19 || >=24` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-24）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

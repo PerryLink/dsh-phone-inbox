@@ -70,7 +70,7 @@ See [docs/configuration.md](docs/configuration.md) for all 12 configuration keys
 ## Compatibility
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `^22.19 || >=24` · Zero runtime dependencies · Last verified on `dsh-v0.4.0-alpha.1` (2026-12-24)
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^22.19 || >=24` · Zero runtime dependencies · Last verified on `dsh-v0.4.0-rc.1` (2026-12-24)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

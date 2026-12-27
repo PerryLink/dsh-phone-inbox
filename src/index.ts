@@ -127,6 +127,8 @@ export function apply(ctx: Context, config: PhoneInboxConfig = {}): void {
   ctx.effect(() => ctx.tools.register(defineListTool(active, ctx)), 'dsh-phone-inbox: inbox_list')
   ctx.effect(() => ctx.tools.register(defineAdoptTool(active)), 'dsh-phone-inbox: inbox_adopt')
 
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+
   // Incremental observation. `Session.deriveMessages()` is the authoritative
   // read — seed events are never republished on `session/event` — so this is a
   // completeness aid, not the source of truth. Registered defensively because
@@ -135,8 +137,13 @@ export function apply(ctx: Context, config: PhoneInboxConfig = {}): void {
   if (typeof emitter.on === 'function') {
     const on = emitter.on.bind(emitter)
     ctx.effect(() => {
-      on('session/event', (session, event) => observe(active, session, event))
-      return () => {}
+      const dispose = on('session/event', (session, event) => {
+        if (fiberSignal?.aborted) return
+        observe(active, session, event)
+      })
+      return () => {
+        if (typeof dispose === 'function') dispose()
+      }
     }, 'dsh-phone-inbox: session observation')
   }
 
@@ -158,8 +165,10 @@ export function apply(ctx: Context, config: PhoneInboxConfig = {}): void {
   if (promptSection) {
     const section = promptSection
     ctx.effect(() => {
-      section({ name: SYSTEM_PROMPT_SECTION.name, order: SYSTEM_PROMPT_SECTION.order, text: systemPromptText() })
-      return () => {}
+      const dispose = section({ name: SYSTEM_PROMPT_SECTION.name, order: SYSTEM_PROMPT_SECTION.order, text: systemPromptText() })
+      return () => {
+        if (typeof dispose === 'function') dispose()
+      }
     }, 'dsh-phone-inbox: system prompt section')
   } else {
     logger.info('ctx.systemPrompt is unavailable on this host — the tools are registered, but the model gets no guidance section')

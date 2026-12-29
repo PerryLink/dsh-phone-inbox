@@ -36,6 +36,38 @@ import { containedJoin, contains, safeBasename } from './paths.ts'
 import type { AttachmentProbe } from './probe.ts'
 import { REASON_CODES, probeInbox, unavailableReason } from './probe.ts'
 
+/** Cached detection of whether the host runs DSH >= 0.4.1-0 (requires `FsWriteOptions`). */
+let cachedUsesWriteOptions: Promise<boolean> | undefined
+
+function isAtLeast041(version: string): boolean {
+  const match = /^v?(\d+)\.(\d+)\.(\d+)/.exec(version.trim())
+  if (match === null) return false
+  const major = Number(match[1])
+  const minor = Number(match[2])
+  const patch = Number(match[3])
+  return major > 0 || minor > 4 || (minor === 4 && patch >= 1)
+}
+
+async function hostUsesFsWriteOptions(): Promise<boolean> {
+  const envVersion = process.env.DSH_RUNTIME_VERSION
+  if (typeof envVersion === 'string' && envVersion.trim().length > 0) {
+    return isAtLeast041(envVersion)
+  }
+  if (cachedUsesWriteOptions === undefined) {
+    cachedUsesWriteOptions = (async () => {
+      try {
+        const bootSpec = '@deepseek-ai/dsh-app-boot'
+        const mod = (await import(bootSpec)) as { getDshRuntimeVersion?: () => string | undefined }
+        const ver = typeof mod.getDshRuntimeVersion === 'function' ? mod.getDshRuntimeVersion() : undefined
+        return typeof ver === 'string' ? isAtLeast041(ver) : false
+      } catch {
+        return false
+      }
+    })()
+  }
+  return cachedUsesWriteOptions
+}
+
 /** Extensions treated as UTF-8 text, i.e. safe to move through `ctx.fs.writeText`. */
 export const TEXT_EXTENSIONS: readonly string[] = Object.freeze([
   '.csv', '.tsv', '.json', '.jsonl', '.txt', '.md', '.markdown', '.yaml', '.yml', '.xml', '.html', '.htm', '.log', '.ini', '.toml', '.srt', '.vtt',
@@ -625,7 +657,8 @@ export abstract class BasePhoneInboxService implements InboxProvider {
         // a confining backend fences this write exactly as it fences `write`.
         const policy = this.services().sandboxPolicy?.resolve(session === undefined ? undefined : { session })
         const resolvedTarget = await fs.resolve(target, { cwd: path.dirname(target) })
-        await fs.writeText(resolvedTarget, data.toString('utf8'), undefined, undefined, policy)
+        const usesWriteOptions = await hostUsesFsWriteOptions()
+        await fs.writeText(resolvedTarget, data.toString('utf8'), usesWriteOptions ? { createMode: 0o644 } : undefined, undefined, policy)
         return { method: 'fs-service' }
       } catch (error) {
         errors.push(`ctx.fs: ${error instanceof Error ? error.message : String(error)}`)

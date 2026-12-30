@@ -115,6 +115,8 @@ export { adoptValue, listValue, renderAdopt, renderList, type AdoptToolValue, ty
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: PhoneInboxConfig = {}): void {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig({ ...config, inboxDir: resolveInboxDir(config.inboxDir) })
   const logger = ctx.logger('phone-inbox')
   if (!resolved.enabled) {
@@ -127,7 +129,7 @@ export function apply(ctx: Context, config: PhoneInboxConfig = {}): void {
   ctx.effect(() => ctx.tools.register(defineListTool(active, ctx)), 'dsh-phone-inbox: inbox_list')
   ctx.effect(() => ctx.tools.register(defineAdoptTool(active)), 'dsh-phone-inbox: inbox_adopt')
 
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiberSignal = fiber?.signal
 
   // Incremental observation. `Session.deriveMessages()` is the authoritative
   // read — seed events are never republished on `session/event` — so this is a
@@ -138,7 +140,7 @@ export function apply(ctx: Context, config: PhoneInboxConfig = {}): void {
     const on = emitter.on.bind(emitter)
     ctx.effect(() => {
       const dispose = on('session/event', (session, event) => {
-        if (fiberSignal?.aborted) return
+        if (fiber?.isDisposed || fiberSignal?.aborted) return
         observe(active, session, event)
       })
       return () => {

@@ -74,7 +74,7 @@ export function defineListTool(service: InboxProvider, ctx: unknown) {
       limit: { type: 'number', description: 'Maximum number of attachments to return (defaults to the configured maxItems, 5).' },
       includeTempdir: {
         type: 'boolean',
-        description: 'Also scan the bridge\'s inbox directory for files no message claimed. Only honoured when the plugin config enables allowTempdirScan; that directory is shared by every WeChat sender, so those entries\' attribution to this session is not proven.',
+        description: 'Also scan the bridge\'s inbox directory for files no message claimed. Only honoured when the plugin config enables allowTempdirScan; that directory is shared by every WeChat sender, so those…',
       },
     },
     output: {

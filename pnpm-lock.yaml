@@ -35,6 +35,9 @@ importers:
       '@deepseek-ai/schemastery':
         specifier: 3.20.2-alpha.3
         version: 3.20.2-alpha.3
+      '@perrylink/dsh-core':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.5
@@ -429,6 +432,10 @@ packages:
 
   '@oxc-project/types@0.155.0':
     resolution: {integrity: sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==}
+
+  '@perrylink/dsh-core@0.1.0':
+    resolution: {integrity: sha512-sIFJ+S8IsJUGAebvtKITvOPSVfPX78iFLlvMxkSlseaz3+jBttIs5wFHstHI5gIRtHDYb9ZB9mfF2UaIgfpQxA==}
+    engines: {dsh: '>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0', node: ^24.22.3 || >=26.13.1}
 
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
@@ -1441,6 +1448,8 @@ snapshots:
     optional: true
 
   '@oxc-project/types@0.155.0': {}
+
+  '@perrylink/dsh-core@0.1.0': {}
 
   '@quansync/fs@1.1.0':
     dependencies:

@@ -44,6 +44,7 @@ import { SYSTEM_PROMPT_SECTION, systemPromptText } from './prompt.ts'
 import { defineAdoptTool } from './tools/adopt.ts'
 import { defineListTool } from './tools/list.ts'
 import { VERSION } from './version.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'phone-inbox'
 
@@ -115,8 +116,8 @@ export { adoptValue, listValue, renderAdopt, renderList, type AdoptToolValue, ty
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: PhoneInboxConfig = {}): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig({ ...config, inboxDir: resolveInboxDir(config.inboxDir) })
   const logger = ctx.logger('phone-inbox')
   if (!resolved.enabled) {
